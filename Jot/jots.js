@@ -24,24 +24,24 @@ function updateJots() {
         jot = localStorage.getItem(localStorage.key(i)),
         dateOptions = { year: 'numeric', month: 'long', day: 'numeric' },
         dateComponent = '<h2 class="dateSans">' + date.toLocaleDateString('en-US', dateOptions) + '</h2>',
-        editButtonComponent = '<button class="editButton" id='+i+' onclick="editJot(this.id)">Edit</button> ',
-        downloadButtonComponent = '<button class="downloadButton" id='+i+' onclick="downloadJot(this.id)">Download</button> ',
-        deleteButtonComponent = '<button class="deleteButton" id='+i+' onclick="deleteJot(this.id)">Delete</button> ',
-        readMoreButtonComponent = '<br><br><button id='+i+' class="readMoreButton" onclick="toggleExpand(this.id)">Read More</button>';
-        if(jot.length <= 280) {
+        editButtonComponent = '<button class="action-button" id='+i+' onclick="editJot(this.id)">Edit</button> ',
+        downloadButtonComponent = '<button class="action-button" id='+i+' onclick="downloadJot(this.id)">Download</button> ',
+        deleteButtonComponent = '<button class="action-button" id='+i+' onclick="deleteJot(this.id)">Delete</button> ',
+        readMoreButtonComponent = '<button id='+i+' class="action-button" onclick="toggleExpand(this.id)">View</button>';
+        if(jot.length <= 140) {
             jotZone.innerHTML += '<div id="jot" class="jot card content" style="text-align:left;">' + '<span class="center">' + dateComponent + '<center>' 
             + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center></span>' + jot + '</div>';
         }
-        if(jot.length > 280) {
+        if(jot.length > 140) {
             jotZone.innerHTML += '<div id="jot" class="jot card content" style="text-align:left;">' + '<span class="center">' + dateComponent + '<center>' 
-            + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center></span>' + readMore(jot, readMoreExpand) 
-            + readMoreButtonComponent + '</div>';
+            + readMoreButtonComponent + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center></span>' + readMore(jot, readMoreExpand) 
+            + '</div>';
         }
     }
 
-    // if (localStorage.length === 0) {
-    //     document.getElementById('newJotButton').style.display = "none";
-    // }
+    if (localStorage.length === 0) {
+        document.getElementById('search').style.display = "none";
+    }
     if (localStorage.length > 0) {
         document.getElementById('noJotsZone').style.display = "none";
     }
@@ -53,30 +53,20 @@ function search() {
     filter = input.value.toUpperCase();
     jots = document.getElementsByClassName("card");
     dates= document.getElementsByClassName("dateSans");
-    editButtons = document.getElementsByClassName("editButton")
-    deleteButtons = document.getElementsByClassName("deleteButton");
-    downloadButtons = document.getElementsByClassName("downloadButton");
-
+    actionButtons = document.getElementsByClassName("action-button")
     for (i = 0; i < jots.length; i++) {
         jot = jots[i];
         date = dates[i];
-        deleteButton = deleteButtons[i];
-        downloadButton = downloadButtons[i];
-        editButton = editButtons[i];
+        actionButton = actionButtons[i];
         if (jot.innerHTML.toString().toUpperCase().includes(filter)) {
             jot.style.display = "";
             date.style.display = "";
-            deleteButton.style.display = "";
-            downloadButton.style.display = "";
-            editButton.style.display = "";
+            actionButton.style.display = "";
             document.getElementById('noResultsFound').style.display = "none";
-
         } else {
             jot.style.display = "none";
             date.style.display = "none";
-            deleteButton.style.display = "none";
-            downloadButton.style.display = "none";
-            editButton.style.display = "none";
+            actionButton.style.display = "none";
             document.getElementById('noResultsFound').style.display = "";
         }
     }
@@ -85,10 +75,6 @@ function search() {
 function deleteAll() {
     localStorage.clear();
     location.reload();
-}
-
-function loadJot() {
-    location.assign("Jot.html");
 }
 
 function editJot(id) {
@@ -131,11 +117,11 @@ function readMore(jot, readMoreExpand) {
 }
 
 function toggleExpand(i) {
-    var editButtonComponent = '<button class="editButton" id='+i+' onclick="editJot(this.id)">Edit</button> ',
-    downloadButtonComponent = '<button class="downloadButton" id='+i+' onclick="downloadJot(this.id)">Download</button> ',
-    deleteButtonComponent = '<button class="deleteButton" id='+i+' onclick="deleteJot(this.id)">Delete</button> ',
-    readMoreButtonComponent = '<br><br><button id='+i+' class="readMoreButton" onclick="toggleExpand(this.id)">Read More</button>',
-    readLessButtonComponent = '<button id='+i+' class="readMoreButton" onclick="toggleExpand(this.id)">Read Less</button>',
+    var editButtonComponent = '<button class="action-button" id='+i+' onclick="editJot(this.id)">Edit</button> ',
+    downloadButtonComponent = '<button class="action-button" id='+i+' onclick="downloadJot(this.id)">Download</button> ',
+    deleteButtonComponent = '<button class="action-button" id='+i+' onclick="deleteJot(this.id)">Delete</button> ',
+    readMoreButtonComponent = '<button id='+i+' class="action-button" onclick="toggleExpand(this.id)">View</button>',
+    readLessButtonComponent = '<button id='+i+' class="action-button" onclick="toggleExpand(this.id)">Read Less</button>',
     timestamp = parseInt(localStorage.key(i)),
     date = new Date(timestamp),
     dateOptions = { year: 'numeric', month: 'long', day: 'numeric' },
@@ -146,11 +132,13 @@ function toggleExpand(i) {
     readMoreExpand = !readMoreExpand;
 
     if(readMoreExpand) {
-        jots[i].innerHTML = '<center>' + dateComponent + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center>' +
-        readMore(jot, readMoreExpand) + readLessButtonComponent + '</div>';
+        jots[i].style.height = "fit-content";
+        jots[i].innerHTML = '<center>' + dateComponent + editButtonComponent + downloadButtonComponent + deleteButtonComponent + readLessButtonComponent + '</center>' +
+        readMore(jot, readMoreExpand) + '</div>';
     }
     if(!readMoreExpand) {
-        jots[i].innerHTML = '<center>' + dateComponent + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center>' +
-        readMore(jot, readMoreExpand) + readMoreButtonComponent + '</div>';
+        jots[i].style.height = "10rem";
+        jots[i].innerHTML = '<center>' + dateComponent + readMoreButtonComponent + editButtonComponent + downloadButtonComponent + deleteButtonComponent + '</center>' +
+        readMore(jot, readMoreExpand) + '</div>';
     }
 }

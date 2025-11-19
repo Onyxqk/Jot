@@ -4,6 +4,25 @@ body, html {
   padding: 0;
 }
 
+.midnight-mode {
+  background-color: #121212;
+  color: #EDEDED;
+}
+
+.midnight-mode .card {
+  background-color: #121212;
+  color: #EDEDED;
+}
+
+.midnight-mode blockquote {
+  background-color: #343434;
+  color: #EDEDED;
+}
+
+.midnight-mode .jots-overlay {
+  background-color: rgb(72,72,92, 0.9);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -36,7 +55,7 @@ ol {
 
 a {
   color: black;
-  text-decoration: none
+  text-decoration: none;
 }
 
 blockquote {
@@ -62,20 +81,13 @@ blockquote {
   margin-bottom: 20px;
 }
 
-.hideContent {
-  display: none;
-}
-
 .row {
   padding: 0% 5% 0% 5%;
 }
 
-.backdrop {
-  background-color: #f1f1f1;
-}
-
 .card {
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
   padding: 16px;
   margin-bottom: 20px;
   text-align: center;
@@ -101,43 +113,6 @@ blockquote {
   text-align: center
 }
 
-.banner {
-  display: flex;
-  max-width: 100%;
-  max-height: 90%;
-}
-
-.stretch {
-  width: 100%;
-  max-height: 90%;
-}
-
-.topnav {
-  overflow: hidden;
-  background-color: #343434;
-  font-family: sans-serif;
-}
-
-.topnav a {
-  float: left;
-  display: block;
-  color: #f2f2f2;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-  font-size: 17px;
-}
-
-.topnav a:hover {
-  background-color: #ddd;
-  color: black;
-}
-
-.topnav a.active {
-  background-color: #737373;
-  color: white;
-}
-
 /* jot style */
 
 [contenteditable] {
@@ -146,17 +121,23 @@ blockquote {
 }
 
 .btn-group {
-  background-color: rgba(211, 211, 211, 0.1);
+  background-color: rgb(105,105,135, 0.2);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(105, 105, 135, 0.2);
   width: max-content;
   padding-left: 16px;
   padding-right: 16px;
   margin-top: 4px;
+  margin-bottom: 1rem;
   height: 59px;
   border-radius: 10px;
   overflow-x: scroll;
   overflow-y: hidden;
   text-align: center;
   display: inline-block;
+  transform: translateX(-50%);
+  position: fixed;
+  left: 50%;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -166,19 +147,20 @@ blockquote {
 }
 
 .btn-group button {
-  background-color: #737373;
+  background-color: rgb(105,105,135, 0.8);
   border: none;
   color: white;
-  font-family: serif;
+  font-family: "Futura", sans-serif;
   font-size: 16px;
   padding: 10px;
   margin-top: 10px;
   margin-bottom: 10px;
   margin-right: 0px;
   text-align: center;
-  border-radius: 5px;
+  border-radius: 20px;
   height: 40px;
-  width: 50px;
+  width: 45px;
+  cursor: pointer;
 }
 
 .btn-group:after {
@@ -191,31 +173,10 @@ blockquote {
   border-right: none;
 }
 
-.saveButton {
-  border: none;
-  border-radius: 10px;
-  background-color: #1A73E8 !important;
-  color: white;
-  margin-top: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 5px;
-  padding: 7px 28px;
-  font-size: 16px;
-  font-family: sans-serif;
-  cursor: pointer;
-  text-align: center;
-}
-
-.saveButton:hover {
-  color: white !important;
-  opacity: 0.8;
-}
-
-.editButton, .downloadButton, .deleteButton, .readMoreButton {
-  --hover-background: black;
+.action-button {
+  --hover-background: rgb(105,105,135);
   --hover-color: white;
-  --color: #1d1d1f;
+  --color: rgb(105,105,135);
   color: var(--color);
   background: none;
   text-decoration: none;
@@ -227,40 +188,22 @@ blockquote {
   margin-bottom: 5px;
   padding: 7px 28px;
   font-size: 16px;
-  font-family: sans-serif;
+  font-family: "Futura", sans-serif;
   cursor: pointer;
   text-align: center
 }
 
-.editButton:hover, .downloadButton:hover, .deleteButton:hover, .readMoreButton:hover {
-  color: white !important;
-  background: black !important;
+.action-button:hover{
+  color: white;
+  background: rgb(105,105,135);
 }
 
-.centerButton {
-  background-color: #696987 !important;
-}
-
-.centerButton:hover {
-  color: white !important;
-  opacity: 0.8;
-}
-
-.column {
-  margin-top: 80px;
-}
-
-.topnav {
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-  position: fixed;
-  top: 0;
-  width: 100%;
+.midnight-mode .action-button:hover {
+  color: black;
+  background: rgb(105,105,135);
 }
 
 @media only screen and (min-width: 520px) {
-  .topnav {
-    text-align: center;
-  }
   .search {
     margin-right: 100px;
     width: max-content;
@@ -303,42 +246,33 @@ blockquote {
 }
 
 .btn-group button:hover {
-  background-color: #f2f2f2;
-  color: black;
-}
-
-.backdrop {
-  background-color: #737373;
-}
-
-.jots-backdrop {
-  background-color: #D8D8D8;
+  opacity: 0.8;
 }
 
 .sans {
-  font-family: sans-serif !important;
+  font-family: "Futura", sans-serif !important;
 }
 
-.separator {
-  border-left: 1px solid #737373;
-  margin-left: 5px;
-  margin-right: 10px;
+.inline {
+display: inline;
 }
 
 .search {
-  background-color: rgba(211, 211, 211, 0.1);
+  background-color: rgb(105,105,135, 0.2);
+  backdrop-filter: blur(3px);
   padding-left: 16px;
   padding-right: 16px;
   margin-top: 13px;
   height: 40px;
-  margin-bottom: 10px;
+  margin: 1rem;
   border-radius: 10px;
+  border: none;
   overflow-x: scroll;
   overflow-y: hidden;
   text-align: center;
   display: inline-block;
-  color: white;
-  border: none;
+  margin-left: auto;
+  margin-right: 1rem;
   font-size: 16px;
 }
 
@@ -346,11 +280,12 @@ blockquote {
   visibility: hidden;
   min-width: 100px;
   margin-left: -125px;
-  font-family: sans-serif;
-  background-color: #333;
+  font-family: "Futura", sans-serif;
+  background-color: rgb(105,105,135, 0.8);
+  backdrop-filter: blur(3px);
   color: #fff;
   text-align: center;
-  border-radius: 2px;
+  border-radius: 20px;
   padding: 16px;
   position: fixed;
   z-index: 1;
@@ -386,62 +321,44 @@ blockquote {
 }
 
 .jot {
-  height: 20% !important;
+  height: 10rem;
+  overflow: hidden;
 }
 
-.createButton {
-  display: block;
+.jot-button {
+  margin-top: 4px;
+  background: none;
+  backdrop-filter: blur(3px);
   border: none;
   border-radius: 10px;
-  background-color: #7a0099;
-  color: white;
-  margin-top: 20px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 14px 28px;
-  font-size: 16px;
-  font-family: sans-serif;
-  cursor: pointer;
-  text-align: center;
+  position: fixed;
+  z-index: 10;
 }
 
-.createButton:hover {
-  color: white !important;
-  opacity: 0.8;
+.jot-button:hover {
+  background: rgb(105,105,135, 0.2);
 }
 
-.newJotButton {
-  border: none;
-  border-radius: 10px;
-  background-color: #7a0099;
-  color: white;
-  margin-top: 13px;
-  padding: 14px 28px;
-  font-size: 16px;
-  font-family: sans-serif;
-  cursor: pointer;
-  text-align: center;
-  position: inherit;
-}
-
-.newJotButton:hover {
-  color: white !important;
-  opacity: 0.8;
+.jotLogo {
+  margin-left: 1rem;
+  margin-right: 1rem;
+  vertical-align: middle;
 }
 
 .slider {
   -webkit-appearance: none;
   width: 50px;
-  background: #d3d3d3;
+  background: rgb(105,105,135, .8);
   height: 2px;
+  vertical-align: middle;
   outline: none;
-  opacity: 0.7;
+  opacity: 1;
   -webkit-transition: .2s;
   transition: opacity .2s;
 }
 
 .slider:hover {
-  opacity: 1;
+  opacity: 0.8;
 }
 
 .slider::-webkit-slider-thumb {
@@ -449,20 +366,21 @@ blockquote {
   appearance: none;
   width: 25px;
   height: 25px;
-  border-radius: 5px;
-  background: rgb(105, 105, 135);
+  border-radius: 20px;
+  background: rgb(105,105,135);
   cursor: pointer;
 }
 
 .slider::-moz-range-thumb {
   width: 25px;
   height: 25px;
-  background: rgb(105, 105, 135);
+  border-radius: 20px;
+  background: rgb(105,105,135);
   cursor: pointer;
 }
 
 .dateSans {
-  font-family: sans-serif !important;
+  font-family: "Futura", sans-serif !important;
   margin-bottom: -5px;
   margin-top: 10px;
 }
@@ -471,4 +389,25 @@ blockquote {
   border-radius: 20px !important;
   height: 40px !important;
   width: 45px !important;
+}
+
+.jots-overlay {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  background-color: rgb(244, 240, 249, 0.8);
+  backdrop-filter: blur(3px);
+}
+
+.midnight-mode-toggle {
+  accent-color: rgb(105,105,135);
+  transform: scale(1.5);
+}
+
+.midnight-mode .search {
+  color: #EDEDED;
 }
